@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #f4f1ea;
+    color: #2b2b2b;
+    line-height: 1.6;
+    padding: 30px;
+}
+
+/* ===== Sarlavha qismi (header) ===== */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 900px;
+    margin: 0 auto 20px auto;
+}
+
+.header img,
+.header .icon {
+    width: 48px;
+    height: 48px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #1a1a1a;
+    letter-spacing: 0.5px;
+}
+
+/* ===== Navigatsiya (Bosh sahifa | Yangi kitob qo'shish) ===== */
+nav {
+    max-width: 900px;
+    margin: 0 auto 20px auto;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #d8d2c2;
+}
+
+nav a {
+    color: #2c5f8a;
+    text-decoration: underline;
+    font-size: 1.1rem;
+    margin-right: 20px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #17324a;
+}
+
+/* ===== Asosiy konteyner ===== */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+}
+
+/* ===== Kitoblar ro'yxati ===== */
+.book {
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e0d3;
+}
+
+.book:last-child {
+    border-bottom: none;
+}
+
+.book h3 {
+    font-size: 1.3rem;
+    color: #3a3a3a;
+    margin-bottom: 10px;
+}
+
+.book p {
+    margin: 4px 0;
+    font-size: 1.05rem;
+}
+
+.book p strong {
+    color: #17324a;
+}
+
+/* Kitob holati uchun rang belgilash (ixtiyoriy) */
+.status-available {
+    color: #1e7d32;
+    font-weight: bold;
+}
+
+.status-borrowed {
+    color: #b34700;
+    font-weight: bold;
+}
+
+/* ===== Forma (kitob qo'shish sahifasi uchun) ===== */
+form {
+    max-width: 500px;
+}
+
+form div {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #2b2b2b;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #c9c2ac;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: #2c5f8a;
+}
+
+button[type="submit"] {
+    background-color: #2c5f8a;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #17324a;
+}
+
+/* ===== Footer ===== */
+footer {
+    max-width: 900px;
+    margin: 30px auto 0 auto;
+    text-align: center;
+    color: #7a7a7a;
+    font-size: 0.9rem;
+    padding-top: 15px;
+    border-top: 1px solid #d8d2c2;
+}
+
+/* ===== Mobil moslashuv ===== */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+}

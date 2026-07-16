@@ -1,0 +1,22 @@
+{{> header}} <!-- Partial ulash -->
+
+<h2>Mavjud kitoblar ro'yxati</h2>
+
+<div class="book-container">
+    {{#each books}} <!-- Kitoblarni tsiklda chiqarish -->
+        <div class="book-card">
+            <h3>{{this.title}}</h3>
+            <p><strong>Muallif:</strong> {{this.author}}</p>
+            <p><strong>Yil:</strong> {{this.year}}</p>
+            <p><strong>Holati:</strong> 
+                {{#if this.available}}
+                    <span class="status-yes">Kutubxonada bor</span>
+                {{else}}
+                    <span class="status-no">Olib ketilgan</span>
+                {{/if}}
+            </p>
+        </div>
+    {{/each}}
+</div>
+
+{{> footer}}
