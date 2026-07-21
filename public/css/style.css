@@ -1,179 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --brand-green: #2e7d32;
+  --brand-red: #c62828;
+  --brand-blue: #1565c0;
+  --bg-page: #f4f1ea;
+  --bg-card: #ffffff;
+  --text-main: #2b2620;
+  --text-muted: #6b6357;
+  --border-soft: #e6e0d4;
+  --shadow: 0 4px 16px rgba(0,0,0,0.07);
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: 'Georgia', 'Times New Roman', serif;
-    background-color: #f4f1ea;
-    color: #2b2b2b;
-    line-height: 1.6;
-    padding: 30px;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
 }
 
-/* ===== Sarlavha qismi (header) ===== */
-.header {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    max-width: 900px;
-    margin: 0 auto 20px auto;
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: var(--bg-card);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 40px 48px;
 }
 
-.header img,
-.header .icon {
-    width: 48px;
-    height: 48px;
+/* ===== Header ===== */
+header h1 {
+  font-family: 'Merriweather', serif;
+  font-weight: 900;
+  font-size: 2.4rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
 }
 
-h1 {
-    font-size: 2.2rem;
-    color: #1a1a1a;
-    letter-spacing: 0.5px;
-}
-
-/* ===== Navigatsiya (Bosh sahifa | Yangi kitob qo'shish) ===== */
 nav {
-    max-width: 900px;
-    margin: 0 auto 20px auto;
-    padding-bottom: 15px;
-    border-bottom: 2px solid #d8d2c2;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border-soft);
 }
 
 nav a {
-    color: #2c5f8a;
-    text-decoration: underline;
-    font-size: 1.1rem;
-    margin-right: 20px;
-    transition: color 0.2s ease;
+  color: var(--brand-blue);
+  text-decoration: none;
+  font-weight: 600;
+  margin-right: 18px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 nav a:hover {
-    color: #17324a;
-}
-
-/* ===== Asosiy konteyner ===== */
-.container {
-    max-width: 900px;
-    margin: 0 auto;
-    background-color: #ffffff;
-    padding: 30px 40px;
-    border-radius: 6px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  background: var(--brand-blue);
+  color: #fff;
 }
 
 h2 {
-    font-size: 1.6rem;
-    margin-bottom: 20px;
-    color: #1a1a1a;
+  font-family: 'Merriweather', serif;
+  font-size: 1.6rem;
+  color: var(--text-main);
+  margin-top: 10px;
+  margin-bottom: 22px;
 }
 
-/* ===== Kitoblar ro'yxati ===== */
-.book {
-    padding: 20px 0;
-    border-bottom: 1px solid #e5e0d3;
+.book-list {
+  display: grid;
+  gap: 18px;
 }
 
-.book:last-child {
-    border-bottom: none;
+.book-card {
+  background: #fbfaf7;
+  border: 1px solid var(--border-soft);
+  border-left: 5px solid var(--brand-green);
+  border-radius: 10px;
+  padding: 18px 22px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.book h3 {
-    font-size: 1.3rem;
-    color: #3a3a3a;
-    margin-bottom: 10px;
+.book-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
 }
 
-.book p {
-    margin: 4px 0;
-    font-size: 1.05rem;
+.book-card h3 {
+  font-family: 'Merriweather', serif;
+  font-size: 1.25rem;
+  margin: 0 0 10px 0;
+  color: var(--text-main);
 }
 
-.book p strong {
-    color: #17324a;
+.book-card p {
+  margin: 4px 0;
+  font-size: 0.96rem;
 }
 
-/* Kitob holati uchun rang belgilash (ixtiyoriy) */
-.status-available {
-    color: #1e7d32;
-    font-weight: bold;
+.book-card p strong {
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
-.status-borrowed {
-    color: #b34700;
-    font-weight: bold;
+.status {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
-/* ===== Forma (kitob qo'shish sahifasi uchun) ===== */
+.status-bor {
+  background: #e6f4ea;
+  color: var(--brand-green);
+}
+
+.status-olib-ketilgan {
+  background: #fdecea;
+  color: var(--brand-red);
+}
+
+.book-card:nth-child(3n+2) {
+  border-left-color: var(--brand-blue);
+}
+.book-card:nth-child(3n+3) {
+  border-left-color: var(--brand-red);
+}
+
 form {
-    max-width: 500px;
-}
-
-form div {
-    margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 480px;
 }
 
 label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: bold;
-    color: #2b2b2b;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: -8px;
 }
 
 input[type="text"],
-input[type="number"] {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #c9c2ac;
-    border-radius: 4px;
-    font-size: 1rem;
-    font-family: inherit;
+input[type="number"],
+select {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s ease;
 }
 
-input[type="text"]:focus,
-input[type="number"]:focus {
-    outline: none;
-    border-color: #2c5f8a;
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--brand-blue);
 }
 
-button[type="submit"] {
-    background-color: #2c5f8a;
-    color: #ffffff;
-    border: none;
-    padding: 12px 24px;
-    font-size: 1rem;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+button,
+input[type="submit"] {
+  background: var(--brand-green);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  align-self: flex-start;
 }
 
-button[type="submit"]:hover {
-    background-color: #17324a;
+button:hover,
+input[type="submit"]:hover {
+  background: #256428;
 }
 
-/* ===== Footer ===== */
-footer {
-    max-width: 900px;
-    margin: 30px auto 0 auto;
-    text-align: center;
-    color: #7a7a7a;
-    font-size: 0.9rem;
-    padding-top: 15px;
-    border-top: 1px solid #d8d2c2;
-}
-
-/* ===== Mobil moslashuv ===== */
 @media (max-width: 600px) {
-    body {
-        padding: 15px;
-    }
-
-    .container {
-        padding: 20px;
-    }
-
-    h1 {
-        font-size: 1.6rem;
-    }
+  .container {
+    margin: 0;
+    border-radius: 0;
+    padding: 24px;
+  }
+  header h1 {
+    font-size: 1.8rem;
+  }
 }

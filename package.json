@@ -11,10 +11,20 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "grammy": "^1.45.1",
     "hbs": "^4.2.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xamidovamehriniso3-eng/e-kutubxona.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xamidovamehriniso3-eng/e-kutubxona/issues"
+  },
+  "homepage": "https://github.com/xamidovamehriniso3-eng/e-kutubxona#readme"
 }
